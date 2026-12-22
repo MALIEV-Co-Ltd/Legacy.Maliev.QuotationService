@@ -98,3 +98,8 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
           overwrite: false
+
+  ordinary-validation:
+    needs: owned-net11
+    if: github.ref == 'refs/heads/work/quotation-net11-owned'
+    uses: ./.github/workflows/_build-and-test.yml
