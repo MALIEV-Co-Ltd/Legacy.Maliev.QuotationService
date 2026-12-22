@@ -112,7 +112,7 @@ public sealed record IssuedTokens(string AccessToken, string RefreshToken);
 /// <summary>Owns only disposable stores and the exact private Auth child process.</summary>
 public sealed class JoinedFixture : IAsyncLifetime
 {
-    private const string ProducerRevision = "8cdb634b3b0abdf18b9b826a0948dbfd98c66ea0";
+    private const string ProducerRevision = "e29b133987222bfbd1140f868a8518f4725de4c5";
     private readonly PostgreSqlContainer postgres = new PostgreSqlBuilder("postgres:18-alpine").Build();
     private readonly IContainer redis = new ContainerBuilder("redis:7-alpine").WithPortBinding(6379, true)
         .WithWaitStrategy(Wait.ForUnixContainer().UntilInternalTcpPortIsAvailable(6379)).Build();

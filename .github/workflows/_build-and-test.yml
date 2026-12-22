@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: MALIEV-Co-Ltd/Legacy.Maliev.AuthService
-          ref: 8cdb634b3b0abdf18b9b826a0948dbfd98c66ea0
+          ref: e29b133987222bfbd1140f868a8518f4725de4c5
           path: TestResults/.joined-auth/Legacy.Maliev.AuthService
           persist-credentials: false
       - name: Check out isolated Auth Defaults

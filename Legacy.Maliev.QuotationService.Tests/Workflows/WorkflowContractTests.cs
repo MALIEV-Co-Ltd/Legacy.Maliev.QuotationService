@@ -113,7 +113,8 @@ public sealed class WorkflowContractTests
     [InlineData("  qualification-authority-joined:", "  unexpected-job:")]
     [InlineData("    name: qualification-authority-joined", "    if: false\n    name: qualification-authority-joined")]
     [InlineData("    timeout-minutes: 20", "    continue-on-error: true\n    timeout-minutes: 20")]
-    [InlineData("ref: 8cdb634b3b0abdf18b9b826a0948dbfd98c66ea0", "ref: main")]
+    [InlineData("ref: e29b133987222bfbd1140f868a8518f4725de4c5", "ref: main")]
+    [InlineData("ref: e29b133987222bfbd1140f868a8518f4725de4c5", "ref: 8cdb634b3b0abdf18b9b826a0948dbfd98c66ea0")]
     [InlineData("ref: e7eaa50d6c9ad0ec7fb86f5550051b77a7c6e10c", "ref: main")]
     [InlineData("ref: e7eaa50d6c9ad0ec7fb86f5550051b77a7c6e10c", "ref: 5c5f9479313710fa576f83d3b396442997a2fcf4")]
     [InlineData("ref: e400908e964adedba4d977ca9f24059e78dbe551", "ref: f72be151917cb3962380971418c187e3df563f8d")]
@@ -1113,7 +1114,7 @@ internal static partial class WorkflowContractValidator
             throw new InvalidOperationException("Joined authority gate requires all original eight steps and four exact registry prerequisite steps.");
         ValidateStep(steps.Children[0], CheckoutAction,
             new Dictionary<string, string>(StringComparer.Ordinal) { ["persist-credentials"] = "false" });
-        const string authorityProducerRevision = "8cdb634b3b0abdf18b9b826a0948dbfd98c66ea0";
+        const string authorityProducerRevision = "e29b133987222bfbd1140f868a8518f4725de4c5";
         var checkouts = new[]
         {
             ("Legacy.Maliev.AuthService", authorityProducerRevision, "TestResults/.joined-auth/Legacy.Maliev.AuthService"),
