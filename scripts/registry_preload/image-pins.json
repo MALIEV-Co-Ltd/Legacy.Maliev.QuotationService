@@ -1,88 +1,83 @@
 [
   {
     "tag": "postgres:18-alpine",
-    "indexDigest": "sha256:123b17998ccaf47e53b502e8c6a1e79afd8f579c6f3eec83c563da026f957395",
-    "manifestDigest": "sha256:300ebd02c6d4de9ee27ad7f6855d5d21b4d3a4a5117767c1197d284c635d9736",
-    "configDigest": "sha256:38b9ffe2d4c13d7c445b66306be6763dfa6f503689ea0c5b9f84544ccf3ca8e4",
+    "indexDigest": "sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5",
+    "manifestDigest": "sha256:e36f9d7e8a6e720033ec2c0e2592d0bcbdd805a9dc76f03345ff107388c4af79",
+    "configDigest": "sha256:3489980cd9c3fb65e251bedfaf4d04da2c088b63580c2c161c03bca50c589938",
     "layers": [
       {
         "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
-        "digest": "sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17",
-        "size": 3853673
+        "digest": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+        "size": 3873817
       },
       {
         "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
-        "digest": "sha256:f9a5f8f89c069fdaa449d6191dce8751a40ff81e750a73a010d2b60fa5d9c320",
-        "size": 968
+        "digest": "sha256:574c1d5ba9b802e1b1680f9f3c209a43c8837f6637696d30e2f3bcf075fa2938",
+        "size": 1005
       },
       {
         "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
-        "digest": "sha256:63677b2e422dcc313c982a9f276c5344201e017d48035fb320d0fda846ece913",
-        "size": 900007
+        "digest": "sha256:bc1158b21424c455a8570d0800f6994a6679a70ae0c8a31a7a39ac9711739612",
+        "size": 901074
       },
       {
         "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
-        "digest": "sha256:ef1860e97cefa5caf816631e64a1803a9f1a5c30aa4c77d05d9d83195fe6ecf8",
+        "digest": "sha256:ad69d16e960556f9eda186ab9ce9b23de4b7443eea914c7db81656b438a4e3f3",
         "size": 116
       },
       {
         "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
-        "digest": "sha256:269f116f693d41b319c0fd5c804aa076dc3c3996a17c0f49a4c0aa8bd2920b40",
-        "size": 115289273
+        "digest": "sha256:1de743a9c557f1a804bce537102a34fb96c41bb41c4c20a8ea8f85f58c56025d",
+        "size": 118212402
       },
       {
         "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
-        "digest": "sha256:84314b29d42166e310db70993819c128034677b2aa21b691669c40b4936db591",
-        "size": 19005
+        "digest": "sha256:825740e4b121c2a2cb5cb890d680797458227e100f41e3bd086a25c14f97e6b2",
+        "size": 19008
       },
       {
         "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
-        "digest": "sha256:08007d924193a5e83793bf258918e8f93dc4b73bf5f1e81bcecbb2b6ec7018dc",
-        "size": 127
+        "digest": "sha256:a7a378b9e450af8cb0f36782f0e5a428bc2b0fdfc5bd45c454d866f368aa26b5",
+        "size": 6174
       },
       {
         "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
-        "digest": "sha256:8f865016089d0863f5ba57d56464ceb62252c972611983404670f22cd012f98a",
-        "size": 6103
-      },
-      {
-        "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
-        "digest": "sha256:21a876ea75ef6fffb419194907dd5da653247e227e11adf311fd5ca16a6f809c",
-        "size": 185
+        "digest": "sha256:d4ce4616af0fed18c9362f1d3fc1b913e71e3d6f4256631af4a131d64e90010e",
+        "size": 183
       }
     ],
-    "mirror": "public.ecr.aws/docker/library/postgres@sha256:123b17998ccaf47e53b502e8c6a1e79afd8f579c6f3eec83c563da026f957395"
+    "mirror": "public.ecr.aws/docker/library/postgres@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5"
   },
   {
     "tag": "redis:7-alpine",
-    "indexDigest": "sha256:c5d34a98396a4775e223c74e929162c35c5a2182901ba26b50ade939941ce14b",
-    "manifestDigest": "sha256:ec1c2d3603c3d7d65b153bedda0248b641aa3bd7684503406b27b9e870ac0796",
-    "configDigest": "sha256:e7b0b929eb5b1e7b18f4662e190ceeac481b72e35dfede063b09a4ce8beac79f",
+    "indexDigest": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+    "manifestDigest": "sha256:e4ee3e03ce8f75471f40937a7c6b2b0e500390b6812fcdf5cb32c01295ded446",
+    "configDigest": "sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0",
     "layers": [
       {
         "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
-        "digest": "sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda",
-        "size": 3625402
+        "digest": "sha256:710f3da1112f360bed5d2908205aeee86b9d04ecd471354cf7049a2f0bdb5c72",
+        "size": 3794375
       },
       {
         "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
-        "digest": "sha256:322b6e6144f6cfaeb74a8d9eb215ea059209144d6b576fa00c4641e22f3c5f74",
+        "digest": "sha256:6c0bde7286d070778d7ad43914d69f55f9408843e0ea798d5d6887fe26f68024",
         "size": 948
       },
       {
         "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
-        "digest": "sha256:ed20a3352991adb40f147fbc0771fcbf28d662371c8826d08ca70798f503a432",
-        "size": 198633
+        "digest": "sha256:ad83137ff0b259c96fe2eb6dca04de6f5ace13d489c1b75e66f7b8331cf43541",
+        "size": 200303
       },
       {
         "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
-        "digest": "sha256:eced4433665ed6236d96668e1584d29c5b4ccdc3529e9b78b754b051088cac02",
-        "size": 12418071
+        "digest": "sha256:f5517944864070202c77841874121fc640a0cd8cebbfccc2625308524d0145dd",
+        "size": 12418316
       },
       {
         "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
-        "digest": "sha256:ee92a57da3438334c96a1fac6403784e95971bf864f5fb0db09787bece7abbbc",
-        "size": 100
+        "digest": "sha256:0e50696bc1504ed3be4067d4b3651539aa0d54a4b79b8cc6c10ca5140fc16607",
+        "size": 99
       },
       {
         "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
@@ -91,11 +86,11 @@
       },
       {
         "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
-        "digest": "sha256:100397b92304c355ee136bc1664a9ce4a273e9b5b73e1da0ac9ce4704757b049",
-        "size": 602
+        "digest": "sha256:4a603bc2424cb9b79e07c150a37179a1b49afa6d88f59fce2e9fac82a30dae31",
+        "size": 600
       }
     ],
-    "mirror": "public.ecr.aws/docker/library/redis@sha256:c5d34a98396a4775e223c74e929162c35c5a2182901ba26b50ade939941ce14b"
+    "mirror": "public.ecr.aws/docker/library/redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
   },
   {
     "tag": "ghcr.io/testcontainers/ryuk@sha256:7c1a8a9a47c780ed0f983770a662f80deb115d95cce3e2daa3d12115b8cd28f0",
