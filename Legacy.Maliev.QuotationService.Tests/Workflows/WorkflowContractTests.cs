@@ -119,7 +119,7 @@ public sealed class WorkflowContractTests
     [InlineData("ref: e7eaa50d6c9ad0ec7fb86f5550051b77a7c6e10c", "ref: 5c5f9479313710fa576f83d3b396442997a2fcf4")]
     [InlineData("ref: e400908e964adedba4d977ca9f24059e78dbe551", "ref: f72be151917cb3962380971418c187e3df563f8d")]
     [InlineData("path: TestResults/.joined-auth/.dependencies/Legacy.Maliev.ServiceDefaults", "path: TestResults/.bridge-dependencies/Legacy.Maliev.ServiceDefaults")]
-    [InlineData("dotnet-version: 10.0.x", "dotnet-version: 9.0.x")]
+    [InlineData("dotnet-version: |-\n            10.0.405\n            11.0.101", "dotnet-version: 9.0.x")]
     [InlineData("shell: pwsh", "shell: bash")]
     [InlineData("run: ./scripts/run_qualification_authority_joined.ps1 -RepositoryPath $env:GITHUB_WORKSPACE", "run: echo skipped")]
     public void BuildAndTest_RejectsJoinedAuthorityGateBypass(string original, string replacement) =>
@@ -130,7 +130,7 @@ public sealed class WorkflowContractTests
     [InlineData("        timeout-minutes: 2\n", "        timeout-minutes: 2\n        continue-on-error: true\n")]
     [InlineData("FullyQualifiedName~QualificationOutcomeWireSourceTests", "FullyQualifiedName~NoWireSourceCases")]
     [InlineData("python3 -B scripts/check_qualification_wire_results.py", "echo native evidence skipped")]
-    [InlineData("dotnet tools/QualificationOutcomeWireSource/bin/Release/net10.0/QualificationOutcomeWireSource.dll", "dotnet CopiedDtoHarness.dll")]
+    [InlineData("dotnet tools/QualificationOutcomeWireSource/bin/Release/net11.0/QualificationOutcomeWireSource.dll", "dotnet CopiedDtoHarness.dll")]
     [InlineData("name: qualification-source-wire-${{ github.sha }}", "name: unbound-wire")]
     [InlineData("            TestResults/QualificationWire/empty.json\n", "            TestResults/**\n")]
     [InlineData("always() && hashFiles('TestResults/QualificationWire/qualification-wire.trx') != ''", "success()")]
@@ -831,7 +831,7 @@ internal static partial class WorkflowContractValidator
           --filter 'FullyQualifiedName~QualificationOutcomeWireSourceTests' \
           --results-directory TestResults/QualificationWire --logger 'trx;LogFileName=qualification-wire.trx'
         python3 -B scripts/check_qualification_wire_results.py
-        dotnet tools/QualificationOutcomeWireSource/bin/Release/net10.0/QualificationOutcomeWireSource.dll "$GITHUB_WORKSPACE"
+        dotnet tools/QualificationOutcomeWireSource/bin/Release/net11.0/QualificationOutcomeWireSource.dll "$GITHUB_WORKSPACE"
         """;
     internal const string RequestLiteralSearchEnrollment = "|FullyQualifiedName=Legacy.Maliev.QuotationService.Tests.Controllers.QuotationRequestTriageHttpTests.Padded_text_search_preserves_each_source_field_literal|FullyQualifiedName=Legacy.Maliev.QuotationService.Tests.Controllers.QuotationRequestTriageHttpTests.Padded_text_search_preserves_tabs_and_Thai|FullyQualifiedName=Legacy.Maliev.QuotationService.Tests.Controllers.QuotationRequestTriageHttpTests.Padded_text_without_literal_match_retains_source_notfound|FullyQualifiedName=Legacy.Maliev.QuotationService.Tests.Controllers.QuotationRequestTriageHttpTests.Padded_numeric_search_keeps_source_identifier_selection|FullyQualifiedName=Legacy.Maliev.QuotationService.Tests.Controllers.QuotationRequestTriageHttpTests.Blank_http_query_retains_actual_model_binding_contract|FullyQualifiedName=Legacy.Maliev.QuotationService.Tests.Controllers.QuotationRequestTriageHttpTests.Direct_repository_whitespace_keeps_source_literal_filter|FullyQualifiedName=Legacy.Maliev.QuotationService.Tests.Controllers.QuotationRequestTriageHttpTests.Padded_search_retains_auth_and_live_permission_guards";
     internal const string QualificationCustodyCollection = """
@@ -998,7 +998,7 @@ internal static partial class WorkflowContractValidator
             });
         ValidateRegistrySteps(steps, controls: 4, preload: 5, cleanup: 20, upload: 21);
         ValidateStep(steps.Children[6], "actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
-            new Dictionary<string, string>(StringComparer.Ordinal) { ["dotnet-version"] = "10.0.x" });
+            new Dictionary<string, string>(StringComparer.Ordinal) { ["dotnet-version"] = "10.0.405\n11.0.101" });
         RequireScalarValue(RequireMapping(steps.Children[6], "inspection SDK"), "name", "Set up SDK for inspection focus");
         ValidateScriptStep(steps.Children[7], "Verify inspection result controls", InspectionControls, expectedTimeout: "2");
         ValidateScriptStep(steps.Children[8], "Build and prove Docker context inspection before full suite", InspectionFocus, expectedTimeout: "5");
@@ -1010,6 +1010,7 @@ internal static partial class WorkflowContractValidator
             new Dictionary<string, string>(StringComparer.Ordinal)
             {
                 ["solution"] = "Legacy.Maliev.QuotationService.slnx",
+                ["dotnet-version"] = "11.0.101",
                 ["use-local-maliev-dependencies"] = "true",
             });
         ValidateScriptStep(steps.Children[11], "Verify ordinary controller parity result controls", ControllerParityProof);
@@ -1136,7 +1137,7 @@ internal static partial class WorkflowContractValidator
                 });
         }
         ValidateStep(steps.Children[6], "actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
-            new Dictionary<string, string>(StringComparer.Ordinal) { ["dotnet-version"] = "10.0.x" });
+            new Dictionary<string, string>(StringComparer.Ordinal) { ["dotnet-version"] = "10.0.405\n11.0.101" });
         ValidateRegistrySteps(steps, controls: 7, preload: 8, cleanup: 10, upload: 11);
         ValidateScriptStep(steps.Children[9], "Prove real joined qualification authority",
             "./scripts/run_qualification_authority_joined.ps1 -RepositoryPath $env:GITHUB_WORKSPACE", "pwsh");

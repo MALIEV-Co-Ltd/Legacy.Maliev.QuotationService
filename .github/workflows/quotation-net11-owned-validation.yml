@@ -1,0 +1,100 @@
+name: Quotation owned .NET 11 validation
+
+on:
+  push:
+    branches: [work/quotation-net11-owned]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quotation-owned-net11-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  owned-net11:
+    if: github.ref == 'refs/heads/work/quotation-net11-owned'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      MalievWorkspaceRoot: ${{ github.workspace }}/.dependencies
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+      MSBUILDDISABLENODEREUSE: '1'
+    steps:
+      - name: Check out exact branch source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check out Legacy.Maliev.ServiceDefaults
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: MALIEV-Co-Ltd/Legacy.Maliev.ServiceDefaults
+          ref: 83cb40af2fd6d6f8d1306bd9c3b9018a1d6ef054
+          path: .dependencies/Legacy.Maliev.ServiceDefaults
+          persist-credentials: false
+      - name: Check out Legacy.Maliev.CompatibilityContracts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: MALIEV-Co-Ltd/Legacy.Maliev.CompatibilityContracts
+          ref: 78e48ffc4ee000df0510cba5e7c7a3c4c4d539d7
+          path: .dependencies/Legacy.Maliev.CompatibilityContracts
+          persist-credentials: false
+      - name: Check out exact Accounting consumer test dependency
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: MALIEV-Co-Ltd/Legacy.Maliev.AccountingService
+          ref: ae0826156b06c34476e95de8c53dfccfcf5a5972
+          path: .dependencies/Legacy.Maliev.AccountingService
+          persist-credentials: false
+      - name: Install exact owned and retained SDKs
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
+        with:
+          dotnet-version: |-
+            10.0.405
+            11.0.101
+      - name: Verify source and successor controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(dotnet --version)" = 11.0.101
+          python3 -B -m unittest discover -s scripts/tests -p 'test_quotation_net11_*.py'
+          python3 -B -O -m unittest discover -s scripts/tests -p 'test_quotation_net11_*.py'
+      - name: Restore and build actual owned solution
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p TestResults/CandidateNativeNet11
+          dotnet restore Legacy.Maliev.QuotationService.slnx --disable-parallel -m:1 -p:BuildInParallel=false -p:GITHUB_ACTIONS=false -warnaserror 2>&1 | tee TestResults/CandidateNativeNet11/restore.log
+          dotnet build Legacy.Maliev.QuotationService.slnx -c Release --no-restore --disable-build-servers -m:1 -p:UseSharedCompilation=false -p:GITHUB_ACTIONS=false -warnaserror 2>&1 | tee TestResults/CandidateNativeNet11/build.log
+      - name: Verify actual owned net11 package audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet list Legacy.Maliev.QuotationService.slnx package --include-transitive --no-restore --format json --output-version 1 > TestResults/CandidateNativeNet11/package-graph.json 2> TestResults/CandidateNativeNet11/package-graph.stderr.log
+          dotnet list Legacy.Maliev.QuotationService.slnx package --vulnerable --include-transitive --no-restore --format json --output-version 1 > TestResults/CandidateNativeNet11/package-audit.json 2> TestResults/CandidateNativeNet11/package-audit.stderr.log
+          python3 -B scripts/check_quotation_net11_audit.py --candidate "$GITHUB_WORKSPACE"
+      - name: Verify actual owned net11 source wire
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e TestResults/QualificationWire
+          dotnet test Legacy.Maliev.QuotationService.Tests/Legacy.Maliev.QuotationService.Tests.csproj \
+            --configuration Release --no-build --no-restore -p:GITHUB_ACTIONS=false \
+            --filter 'FullyQualifiedName~QualificationOutcomeWireSourceTests' \
+            --results-directory TestResults/QualificationWire --logger 'trx;LogFileName=qualification-wire.trx'
+          python3 -B scripts/check_qualification_wire_results.py
+          dotnet tools/QualificationOutcomeWireSource/bin/Release/net11.0/QualificationOutcomeWireSource.dll "$GITHUB_WORKSPACE"
+          python3 -B scripts/check_quotation_net11_wire.py --candidate "$GITHUB_WORKSPACE"
+      - name: Retain only owned validation evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: quotation-owned-net11-${{ github.sha }}
+          path: |
+            TestResults/CandidateNativeNet11/
+            TestResults/QualificationWire/
+          if-no-files-found: ignore
+          retention-days: 7
+          overwrite: false
