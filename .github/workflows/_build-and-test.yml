@@ -29,7 +29,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: MALIEV-Co-Ltd/Legacy.Maliev.ServiceDefaults
-          ref: 5c5f9479313710fa576f83d3b396442997a2fcf4
+          ref: e7eaa50d6c9ad0ec7fb86f5550051b77a7c6e10c
           path: TestResults/.joined-auth/.dependencies/Legacy.Maliev.ServiceDefaults
           persist-credentials: false
       - name: Check out isolated Auth Contracts
@@ -43,7 +43,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: MALIEV-Co-Ltd/Legacy.Maliev.ServiceDefaults
-          ref: f72be151917cb3962380971418c187e3df563f8d
+          ref: e400908e964adedba4d977ca9f24059e78dbe551
           path: TestResults/.bridge-dependencies/Legacy.Maliev.ServiceDefaults
           persist-credentials: false
       - name: Check out isolated Quotation Contracts
@@ -103,7 +103,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: MALIEV-Co-Ltd/Legacy.Maliev.ServiceDefaults
-          ref: 628a99803f92e17da4dd587e40638d3828b3c59c
+          ref: 83cb40af2fd6d6f8d1306bd9c3b9018a1d6ef054
           path: .dependencies/Legacy.Maliev.ServiceDefaults
           persist-credentials: false
       - name: Check out Legacy.Maliev.CompatibilityContracts

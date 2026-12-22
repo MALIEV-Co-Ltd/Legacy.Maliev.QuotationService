@@ -114,7 +114,9 @@ public sealed class WorkflowContractTests
     [InlineData("    name: qualification-authority-joined", "    if: false\n    name: qualification-authority-joined")]
     [InlineData("    timeout-minutes: 20", "    continue-on-error: true\n    timeout-minutes: 20")]
     [InlineData("ref: 8cdb634b3b0abdf18b9b826a0948dbfd98c66ea0", "ref: main")]
-    [InlineData("ref: 5c5f9479313710fa576f83d3b396442997a2fcf4", "ref: main")]
+    [InlineData("ref: e7eaa50d6c9ad0ec7fb86f5550051b77a7c6e10c", "ref: main")]
+    [InlineData("ref: e7eaa50d6c9ad0ec7fb86f5550051b77a7c6e10c", "ref: 5c5f9479313710fa576f83d3b396442997a2fcf4")]
+    [InlineData("ref: e400908e964adedba4d977ca9f24059e78dbe551", "ref: f72be151917cb3962380971418c187e3df563f8d")]
     [InlineData("path: TestResults/.joined-auth/.dependencies/Legacy.Maliev.ServiceDefaults", "path: TestResults/.bridge-dependencies/Legacy.Maliev.ServiceDefaults")]
     [InlineData("dotnet-version: 10.0.x", "dotnet-version: 9.0.x")]
     [InlineData("shell: pwsh", "shell: bash")]
@@ -151,7 +153,7 @@ public sealed class WorkflowContractTests
         Assert.Contains("builder.AddStandardMiddleware(", program, StringComparison.Ordinal);
         Assert.Contains("app.UseStandardMiddleware()", program, StringComparison.Ordinal);
         Assert.DoesNotContain("app.UseExceptionHandler(", program, StringComparison.Ordinal);
-        Assert.Contains("ref: 628a99803f92e17da4dd587e40638d3828b3c59c", Workflow, StringComparison.Ordinal);
+        Assert.Contains("ref: 83cb40af2fd6d6f8d1306bd9c3b9018a1d6ef054", Workflow, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -213,8 +215,16 @@ public sealed class WorkflowContractTests
     public void BuildAndTest_RejectsCommentedDependencySha()
     {
         AssertMutationRejected(
-            "ref: 628a99803f92e17da4dd587e40638d3828b3c59c",
-            "ref: main # 628a99803f92e17da4dd587e40638d3828b3c59c");
+            "ref: 83cb40af2fd6d6f8d1306bd9c3b9018a1d6ef054",
+            "ref: main # 83cb40af2fd6d6f8d1306bd9c3b9018a1d6ef054");
+    }
+
+    [Fact]
+    public void BuildAndTest_RejectsVulnerableValidatePredecessor()
+    {
+        AssertMutationRejected(
+            "ref: 83cb40af2fd6d6f8d1306bd9c3b9018a1d6ef054",
+            "ref: 628a99803f92e17da4dd587e40638d3828b3c59c");
     }
 
     [Fact]
@@ -961,7 +971,7 @@ internal static partial class WorkflowContractValidator
             new Dictionary<string, string>(StringComparer.Ordinal)
             {
                 ["repository"] = "MALIEV-Co-Ltd/Legacy.Maliev.ServiceDefaults",
-                ["ref"] = "628a99803f92e17da4dd587e40638d3828b3c59c",
+                ["ref"] = "83cb40af2fd6d6f8d1306bd9c3b9018a1d6ef054",
                 ["path"] = ".dependencies/Legacy.Maliev.ServiceDefaults",
                 ["persist-credentials"] = "false",
             });
@@ -1107,9 +1117,9 @@ internal static partial class WorkflowContractValidator
         var checkouts = new[]
         {
             ("Legacy.Maliev.AuthService", authorityProducerRevision, "TestResults/.joined-auth/Legacy.Maliev.AuthService"),
-            ("Legacy.Maliev.ServiceDefaults", "5c5f9479313710fa576f83d3b396442997a2fcf4", "TestResults/.joined-auth/.dependencies/Legacy.Maliev.ServiceDefaults"),
+            ("Legacy.Maliev.ServiceDefaults", "e7eaa50d6c9ad0ec7fb86f5550051b77a7c6e10c", "TestResults/.joined-auth/.dependencies/Legacy.Maliev.ServiceDefaults"),
             ("Legacy.Maliev.CompatibilityContracts", "78e48ffc4ee000df0510cba5e7c7a3c4c4d539d7", "TestResults/.joined-auth/.dependencies/Legacy.Maliev.CompatibilityContracts"),
-            ("Legacy.Maliev.ServiceDefaults", "f72be151917cb3962380971418c187e3df563f8d", "TestResults/.bridge-dependencies/Legacy.Maliev.ServiceDefaults"),
+            ("Legacy.Maliev.ServiceDefaults", "e400908e964adedba4d977ca9f24059e78dbe551", "TestResults/.bridge-dependencies/Legacy.Maliev.ServiceDefaults"),
             ("Legacy.Maliev.CompatibilityContracts", "78e48ffc4ee000df0510cba5e7c7a3c4c4d539d7", "TestResults/.bridge-dependencies/Legacy.Maliev.CompatibilityContracts"),
         };
         for (var index = 0; index < checkouts.Length; index++)

@@ -324,8 +324,8 @@ public sealed class JoinedFixture : IAsyncLifetime
             await process.WaitForExitAsync(); Assert.Equal(0, process.ExitCode); Assert.Equal(expected, text.Trim());
         }
         await Pin(AuthSource, ProducerRevision);
-        await Pin(Path.Combine(Root, "TestResults", ".joined-auth", ".dependencies", "Legacy.Maliev.ServiceDefaults"), "5c5f9479313710fa576f83d3b396442997a2fcf4");
-        await Pin(Path.Combine(Root, "TestResults", ".bridge-dependencies", "Legacy.Maliev.ServiceDefaults"), "f72be151917cb3962380971418c187e3df563f8d");
+        await Pin(Path.Combine(Root, "TestResults", ".joined-auth", ".dependencies", "Legacy.Maliev.ServiceDefaults"), "e7eaa50d6c9ad0ec7fb86f5550051b77a7c6e10c");
+        await Pin(Path.Combine(Root, "TestResults", ".bridge-dependencies", "Legacy.Maliev.ServiceDefaults"), "e400908e964adedba4d977ca9f24059e78dbe551");
         await Pin(Path.Combine(Root, "TestResults", ".joined-auth", ".dependencies", "Legacy.Maliev.CompatibilityContracts"), "78e48ffc4ee000df0510cba5e7c7a3c4c4d539d7");
         await Pin(Path.Combine(Root, "TestResults", ".bridge-dependencies", "Legacy.Maliev.CompatibilityContracts"), "78e48ffc4ee000df0510cba5e7c7a3c4c4d539d7");
         var authDefaults = File.ReadAllBytes(Path.Combine(Path.GetDirectoryName(AuthDll)!, "Legacy.Maliev.ServiceDefaults.dll"));
