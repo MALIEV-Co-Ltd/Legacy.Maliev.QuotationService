@@ -41,10 +41,11 @@ for i in {1..40}; do
 done
 # No credentials, live data, external network or host mounts are used at runtime.
 public_key="$(openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 2>/dev/null | openssl pkey -pubout 2>/dev/null | base64 -w0)"
-conn="Host=$pg;Database=qualification;Username=qualification;Password=$fixture_password"
+conn="Host=$pg;Database=qualification;Username=qualification"
 common=(
   --network "$network"
   -e ASPNETCORE_ENVIRONMENT=Production -e DOTNET_ENVIRONMENT=Production
+  -e "PGPASSWORD=$fixture_password"
   -e "ConnectionStrings__QuotationDbContext=$conn"
   -e "ConnectionStrings__QuotationRequestDbContext=$conn"
   -e Cache__RedisEnabled=false -e Observability__RuntimeMetricsEnabled=false
