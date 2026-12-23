@@ -1,0 +1,45 @@
+name: Quotation .NET 11 Docker qualification
+on:
+  push:
+    branches: [work/quotation-net11-owned]
+permissions:
+  contents: read
+concurrency:
+  group: quotation-container-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  isolated-container:
+    name: Actual Docker startup (${{ matrix.lane }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: publish-pin
+            defaults: e400908e964adedba4d977ca9f24059e78dbe551
+          - lane: ordinary-audit-pin
+            defaults: 83cb40af2fd6d6f8d1306bd9c3b9018a1d6ef054
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: MALIEV-Co-Ltd/Legacy.Maliev.ServiceDefaults
+          ref: ${{ matrix.defaults }}
+          path: .dependencies/Legacy.Maliev.ServiceDefaults
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: MALIEV-Co-Ltd/Legacy.Maliev.CompatibilityContracts
+          ref: 78e48ffc4ee000df0510cba5e7c7a3c4c4d539d7
+          path: .dependencies/Legacy.Maliev.CompatibilityContracts
+          persist-credentials: false
+      - name: Build and prove isolated actual container startup
+        shell: bash
+        env:
+          EXPECTED_HEAD: ${{ github.sha }}
+          DEFAULTS_SHA: ${{ matrix.defaults }}
+          CONTRACTS_SHA: 78e48ffc4ee000df0510cba5e7c7a3c4c4d539d7
+        run: bash scripts/prove_quotation_net11_containers.sh
