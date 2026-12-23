@@ -56,7 +56,9 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: |-
+            10.0.405
+            11.0.101
       - name: Compile and test registry prerequisite controls
         timeout-minutes: 2
         shell: bash
@@ -134,7 +136,9 @@ jobs:
       - name: Set up SDK for inspection focus
         uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: |-
+            10.0.405
+            11.0.101
       - name: Verify inspection result controls
         timeout-minutes: 2
         shell: bash
@@ -173,6 +177,7 @@ jobs:
         uses: MALIEV-Co-Ltd/Legacy.Maliev.Workflows/actions/dotnet-validate@53892c362a30130f582c40da7525e44f11474e8e
         with:
           solution: Legacy.Maliev.QuotationService.slnx
+          dotnet-version: 11.0.101
           use-local-maliev-dependencies: 'true'
 
       - name: Verify ordinary controller parity result controls
@@ -240,7 +245,7 @@ jobs:
             --filter 'FullyQualifiedName~QualificationOutcomeWireSourceTests' \
             --results-directory TestResults/QualificationWire --logger 'trx;LogFileName=qualification-wire.trx'
           python3 -B scripts/check_qualification_wire_results.py
-          dotnet tools/QualificationOutcomeWireSource/bin/Release/net10.0/QualificationOutcomeWireSource.dll "$GITHUB_WORKSPACE"
+          dotnet tools/QualificationOutcomeWireSource/bin/Release/net11.0/QualificationOutcomeWireSource.dll "$GITHUB_WORKSPACE"
 
       - name: Collect QuotationService coverage
         shell: bash

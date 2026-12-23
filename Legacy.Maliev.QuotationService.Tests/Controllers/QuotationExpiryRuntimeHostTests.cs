@@ -102,6 +102,7 @@ public sealed class QuotationExpiryRuntimeHostTests(DraftAggregateFixture fixtur
         var execution = Assert.IsAssignableFrom<Task>(worker.ExecuteTask);
         Assert.True(execution.IsCompleted);
         Assert.False(execution.IsFaulted);
+        Assert.True(execution.IsCompletedSuccessfully);
         var added = Assert.Single(await Seed((Utc(Start).AddDays(-1), null)));
         clock.Advance(TimeSpan.FromHours(4));
         var stored = await Read(added.Id);
