@@ -332,7 +332,7 @@ public sealed class JoinedFixture : IAsyncLifetime
         var builtAuth = File.ReadAllBytes(Path.Combine(Root, "TestResults", ".joined-auth", ".dependencies", "Legacy.Maliev.ServiceDefaults", "src", "Legacy.Maliev.ServiceDefaults", "bin", "Release", "net10.0", "Legacy.Maliev.ServiceDefaults.dll"));
         Assert.Equal(SHA256.HashData(builtAuth), SHA256.HashData(authDefaults));
         var quotaDefaults = File.ReadAllBytes(typeof(Maliev.Aspire.ServiceDefaults.Authorization.RequirePermissionAttribute).Assembly.Location);
-        var ownQuota = File.ReadAllBytes(Path.Combine(Root, "Legacy.Maliev.QuotationService.Api", "bin", "Release", "net10.0", "Legacy.Maliev.ServiceDefaults.dll"));
+        var ownQuota = File.ReadAllBytes(Path.Combine(Root, "Legacy.Maliev.QuotationService.Api", "bin", "Release", "net11.0", "Legacy.Maliev.ServiceDefaults.dll"));
         Assert.Equal(SHA256.HashData(ownQuota), SHA256.HashData(quotaDefaults));
         Assert.False(SHA256.HashData(authDefaults).SequenceEqual(SHA256.HashData(quotaDefaults)), "Distinct pinned Defaults must not unify.");
     }

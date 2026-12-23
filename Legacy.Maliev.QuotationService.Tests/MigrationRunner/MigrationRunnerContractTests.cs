@@ -214,7 +214,7 @@ public sealed class MigrationRunnerContractTests
     {
         var dockerfile = File.ReadAllText(Path.Combine(
             RepositoryRoot, "Legacy.Maliev.QuotationService.MigrationRunner", "Dockerfile"));
-        Assert.Contains("mcr.microsoft.com/dotnet/runtime:10.0", dockerfile, StringComparison.Ordinal);
+        Assert.Contains("mcr.microsoft.com/dotnet/runtime:11.0", dockerfile, StringComparison.Ordinal);
         Assert.Contains("COPY Directory.Build.props .", dockerfile, StringComparison.Ordinal);
         Assert.Contains("USER $APP_UID", dockerfile, StringComparison.Ordinal);
         Assert.Contains("Legacy.Maliev.QuotationService.MigrationRunner.dll", dockerfile, StringComparison.Ordinal);
