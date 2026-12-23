@@ -31,8 +31,9 @@ done
 grep -Eq '^Microsoft.AspNetCore.App 11\.0\.[0-9]+ ' "/tmp/$api-runtime"
 docker network create --internal "$network" >/dev/null
 # Same immutable official PostgreSQL fixture index as existing native tests.
+fixture_password="$(openssl rand -hex 24)"
 docker run -d --name "$pg" --network "$network" \
-  -e POSTGRES_USER=qualification -e POSTGRES_PASSWORD=synthetic-only -e POSTGRES_DB=qualification \
+  -e POSTGRES_USER=qualification -e "POSTGRES_PASSWORD=$fixture_password" -e POSTGRES_DB=qualification \
   public.ecr.aws/docker/library/postgres@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5 >/dev/null
 for i in {1..40}; do
   if docker exec "$pg" pg_isready -U qualification -d qualification >/dev/null 2>&1; then break; fi
@@ -40,7 +41,7 @@ for i in {1..40}; do
 done
 # No credentials, live data, external network or host mounts are used at runtime.
 public_key="$(openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 2>/dev/null | openssl pkey -pubout 2>/dev/null | base64 -w0)"
-conn="Host=$pg;Database=qualification;Username=qualification;Password=synthetic-only"
+conn="Host=$pg;Database=qualification;Username=qualification;Password=$fixture_password"
 common=(
   --network "$network"
   -e ASPNETCORE_ENVIRONMENT=Production -e DOTNET_ENVIRONMENT=Production
@@ -68,7 +69,8 @@ docker logs "$bad" >"/tmp/$bad.log" 2>&1
 python3 -B - "/tmp/$bad.log" "$marker" <<'PY'
 import json, pathlib, sys
 p=pathlib.Path(sys.argv[1])
-assert p.stat().st_size <= 65536
+if p.stat().st_size > 65536:
+    raise ValueError("container startup output exceeded bound")
 s=p.read_text()
 assert sys.argv[2] not in s and "Unhandled exception" not in s and "   at " not in s
 records=[]
