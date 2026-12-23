@@ -30,7 +30,7 @@ jobs:
       image: ${{ vars.LEGACY_ARTIFACT_REGISTRY }}/legacy-maliev-quotation-service
       dockerfile: Legacy.Maliev.QuotationService.Api/Dockerfile
       context: .
-      legacy-service-defaults-ref: f72be151917cb3962380971418c187e3df563f8d
+      legacy-service-defaults-ref: e400908e964adedba4d977ca9f24059e78dbe551
       compatibility-contracts-ref: 78e48ffc4ee000df0510cba5e7c7a3c4c4d539d7
       environment: legacy-production
       workload-identity-provider: ${{ vars.LEGACY_WORKLOAD_IDENTITY_PROVIDER }}

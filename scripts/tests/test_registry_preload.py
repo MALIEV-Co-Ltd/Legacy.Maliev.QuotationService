@@ -5,7 +5,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'registry_preload'))
 import preload_images as p
 R=Path(p.__file__).resolve().parent
 def raw(name):
- current={'18-alpine-hub.json':'18-alpine-hub-123b1799.b64','18-alpine-index.json':'18-alpine-index-123b1799.b64','18-alpine-manifest.json':'18-alpine-manifest-300ebd02.b64','redis7-hub.json':'redis7-hub-c5d34a98.b64','redis7-index.json':'redis7-index-c5d34a98.b64','redis7-manifest.json':'redis7-manifest-ec1c2d36.b64'}
+ current={'18-alpine-hub.json':'18-alpine-hub-8b91ad9f.b64','18-alpine-index.json':'18-alpine-index-8b91ad9f.b64','18-alpine-manifest.json':'18-alpine-manifest-e36f9d7e.b64','redis7-hub.json':'redis7-hub-7f7d30b7.b64','redis7-index.json':'redis7-index-7f7d30b7.b64','redis7-manifest.json':'redis7-manifest-e4ee3e03.b64'}
  return base64.b64decode((R/current.get(name,name.replace('.json','.b64'))).read_bytes(),validate=False)
 class Controls(unittest.TestCase):
  def setUp(self):

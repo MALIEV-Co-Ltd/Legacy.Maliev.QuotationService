@@ -21,10 +21,10 @@ function Invoke-Dotnet([string[]]$Arguments) {
     if ($LASTEXITCODE -ne 0) { throw 'Joined qualification validation command failed.' }
 }
 
-Assert-Pin $auth '8cdb634b3b0abdf18b9b826a0948dbfd98c66ea0'
-Assert-Pin (Join-Path $authDependencies 'Legacy.Maliev.ServiceDefaults') '5c5f9479313710fa576f83d3b396442997a2fcf4'
+Assert-Pin $auth 'e29b133987222bfbd1140f868a8518f4725de4c5'
+Assert-Pin (Join-Path $authDependencies 'Legacy.Maliev.ServiceDefaults') 'e7eaa50d6c9ad0ec7fb86f5550051b77a7c6e10c'
 Assert-Pin (Join-Path $authDependencies 'Legacy.Maliev.CompatibilityContracts') '78e48ffc4ee000df0510cba5e7c7a3c4c4d539d7'
-Assert-Pin (Join-Path $quotationDependencies 'Legacy.Maliev.ServiceDefaults') 'f72be151917cb3962380971418c187e3df563f8d'
+Assert-Pin (Join-Path $quotationDependencies 'Legacy.Maliev.ServiceDefaults') 'e400908e964adedba4d977ca9f24059e78dbe551'
 Assert-Pin (Join-Path $quotationDependencies 'Legacy.Maliev.CompatibilityContracts') '78e48ffc4ee000df0510cba5e7c7a3c4c4d539d7'
 
 $previousActions = [Environment]::GetEnvironmentVariable('GITHUB_ACTIONS')
